@@ -1,0 +1,25 @@
+[Unit]
+Description=Goodnature BLE receiver for Home Assistant
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+User=goodnature
+EnvironmentFile=/etc/goodnature-ble.env
+Environment=GOODNATURE_DIR=/run/goodnature-ble
+BindPaths=/opt/homeassistant/config/.goodnature:/run/goodnature-ble
+ExecStart=/usr/bin/python3 -B /usr/local/lib/goodnature-ble/bluez.py
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/run/goodnature-ble
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

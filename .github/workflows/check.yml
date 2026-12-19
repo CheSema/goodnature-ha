@@ -1,0 +1,19 @@
+name: Test and package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - name: Test Home Assistant imports and events
+        run: |
+          docker run --rm --entrypoint python -v "$PWD:/src:ro" -w /src \
+            ghcr.io/home-assistant/home-assistant:2026.12.2 -B -m tests.smoke_ha
+      - run: make package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goodnature
+          path: dist/goodnature.zip

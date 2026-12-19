@@ -1,0 +1,32 @@
+name: Bug or field observation
+description: Share a problem or anonymized packet observations
+body:
+  - type: markdown
+    attributes:
+      value: Omit addresses, device identifiers, credentials, configuration files and raw BLE captures.
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and integration versions
+    validations:
+      required: true
+  - type: dropdown
+    id: receiver
+    attributes:
+      label: Receiver
+      options:
+        - Home Assistant Bluetooth
+        - ESPHome proxy
+        - Linux host receiver
+        - Unknown
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the app event type and approximate delay when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: suffix
+    attributes:
+      label: Optional five-byte suffix before and after the event

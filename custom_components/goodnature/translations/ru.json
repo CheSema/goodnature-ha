@@ -1,0 +1,38 @@
+{
+  "title": "Goodnature Mouse Trap",
+  "config": {
+    "flow_title": "Goodnature {address}",
+    "step": {
+      "user": {
+        "title": "Выберите ловушку",
+        "data": {
+          "address": "Адрес Bluetooth"
+        }
+      },
+      "confirm": {
+        "title": "Добавление Goodnature Mouse Trap",
+        "description": "Отслеживать ловушку {address} по Bluetooth? Тестовые срабатывания тоже меняют счётчик активности."
+      }
+    },
+    "abort": {
+      "already_configured": "Ловушка уже добавлена.",
+      "no_devices_found": "Новых ловушек не видно. Проверьте покрытие Bluetooth и закройте приложение Goodnature.",
+      "unsupported": "Неизвестный формат пакета Goodnature."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status_bytes": {
+        "name": "Байты состояния BLE"
+      },
+      "activity_counter": {
+        "name": "Счётчик активности (экспериментально)"
+      }
+    },
+    "binary_sensor": {
+      "charger_connected": {
+        "name": "Зарядка подключена (экспериментально)"
+      }
+    }
+  }
+}

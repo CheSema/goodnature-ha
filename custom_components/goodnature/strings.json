@@ -1,0 +1,38 @@
+{
+  "title": "Goodnature Mouse Trap",
+  "config": {
+    "flow_title": "Goodnature {address}",
+    "step": {
+      "user": {
+        "title": "Select a trap",
+        "data": {
+          "address": "Bluetooth address"
+        }
+      },
+      "confirm": {
+        "title": "Add Goodnature Mouse Trap",
+        "description": "Monitor {address} over Bluetooth? Test fires also change the activity counter."
+      }
+    },
+    "abort": {
+      "already_configured": "This trap is already configured.",
+      "no_devices_found": "No new traps detected. Check Bluetooth coverage and close the Goodnature app.",
+      "unsupported": "Unrecognized Goodnature packet format."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status_bytes": {
+        "name": "BLE status bytes"
+      },
+      "activity_counter": {
+        "name": "Activity counter (experimental)"
+      }
+    },
+    "binary_sensor": {
+      "charger_connected": {
+        "name": "Charger connected (experimental)"
+      }
+    }
+  }
+}
