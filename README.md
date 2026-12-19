@@ -1,3 +1,5 @@
+<img src="custom_components/goodnature/brand/icon.png" width="88" alt="Mouse with a radio signal">
+
 # Goodnature Mouse Trap for Home Assistant
 
 [![Tests](https://github.com/CheSema/goodnature-ha/actions/workflows/check.yml/badge.svg)](https://github.com/CheSema/goodnature-ha/actions/workflows/check.yml)
